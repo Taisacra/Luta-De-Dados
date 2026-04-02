@@ -1,26 +1,35 @@
 package br.com.meujogo;
 
-import java.util.Scanner;
 
 public class App {
 	
 	public static void main(String[] args) {
 		
+		int cont = 0;
 		LutaDeDados lutaDeDados = new LutaDeDados();
-		Scanner sc = new Scanner(System.in);
-		String andamento = lutaDeDados.verificarVencedor();
 		
-		while(andamento == "O jogo continua."){
-			System.out.println("Jogador número 1, escolha uma carta de 1 a 4:");
-			int carta1 = sc.nextInt();
-			int dano1 = lutaDeDados.cartaDano(carta1);
+		do{
+			cont++;
+			System.out.println("Turno: " + cont);
+			System.out.println("Sorteando o dano do jogador 1...");
+			int dano1= lutaDeDados.sortearDano();
+			System.out.println("Jogador 1, seu dano nesse turno é: " + dano1);
 		
-			System.out.println("Jogador número 2, escolha uma carta de 1 a 4:");
-			int carta2 = sc.nextInt();
-			int dano2 = lutaDeDados.cartaDano(carta2);
+			System.out.println("Sorteando o dano do jogador 2...");
+			int dano2 = lutaDeDados.sortearDano();
+			System.out.println("Jogador 2, seu dano nesse turno é: " + dano2);
+					
+			System.out.println(lutaDeDados.turno(dano1, dano2));
 			
-			lutaDeDados.turno(dano1, dano2);
-		}
+			System.out.println("Final do turno:"
+					+ " Vida jogador 1 = " + lutaDeDados.getJogador1Vida()
+					+ " \nVida jogador 2 =  " + lutaDeDados.getJogador2Vida());
+			
+			System.out.println(lutaDeDados.verificarVencedor() + "\n" );
+			
+		}while(lutaDeDados.jogoEmAndamento());
+		
+		
 					
 	}
 	
