@@ -7,8 +7,11 @@ public class LutaDeDados {
 	private int jogador1Vida;
 	private int jogador2Vida;
 	private int dado;
+	private int danoBase;
+	
 	
 	Random r = new Random();
+	 
 	
 	public LutaDeDados() {
 		this.jogador1Vida = 40;
@@ -36,13 +39,24 @@ public class LutaDeDados {
 		return this.dado = r.nextInt(6)+1;
 	}
 	
+	public int sortearDano() {
+		return this.danoBase = r.nextInt(2)+2;
+	}
+	
 	public String turno(int danoJogador1, int danoJogador2) {
+		String msg;		
 		int totalDano1 =  danoJogador2 + lancarDados();
 		int totalDano2 =  danoJogador1 + lancarDados();
 		this.jogador1Vida -= totalDano1;
+		
+		if(this.jogador1Vida <=0) {
+			msg = "";
+			return msg;
+		}
+		
 		this.jogador2Vida -= totalDano2;
 		
-		String msg = "Jogador 1 causou " + totalDano1 + "de dano. Jogador 2 causou " + totalDano2 + "de dano.";
+		msg = "Jogador 1 causou " + totalDano1 + " de dano. Jogador 2 causou " + totalDano2 + "de dano.";
 		
 		return msg;
 	}
@@ -55,7 +69,7 @@ public class LutaDeDados {
 		else if(this.jogador2Vida <= 0 && this.jogador1Vida>0) {
 			vencedor = "Jogador 1 venceu.";
 		}
-		else if(this.jogador2Vida == 0 && this.jogador1Vida==0) {
+		else if(this.jogador2Vida <= 0 && this.jogador1Vida <= 0) {
 			vencedor = "Empate.";
 		}
 		else {
@@ -64,33 +78,6 @@ public class LutaDeDados {
 		return vencedor;	
 	}
 	
-	public int cartaDano(int carta) {
-		int dano = 0;
-		switch(carta) {
-		case 1:
-			dano = 2;
-			System.out.println("Sua carta possui dano igual a -2");
-			break;
-		case 2:
-			dano = 3;
-			System.out.println("Sua carta possui dano igual a -3");
-			break;
-		case 3:
-			dano = 5;
-			System.out.println("Sua carta possui dano igual a -5");
-			break;
-		case 4:
-			System.out.println("Sua carta possui não possui dano");
-			dano = 0;
-			break;
-		default:
-			System.out.println("Carta não existe");
-			break;
-		}
-		return dano;
-	}
-	
-
 	
 	public boolean jogoEmAndamento() {
 			if(this.jogador1Vida>0 && this.jogador2Vida>0) {
