@@ -35,7 +35,7 @@ public class LutaDeDados {
 		this.jogador2Vida = jogador2Vida;
 	}
 
-	public int lancarDados() {
+	protected int lancarDados() {
 		return this.dado = r.nextInt(6)+1;
 	}
 	
@@ -56,7 +56,7 @@ public class LutaDeDados {
 		
 		this.jogador2Vida -= totalDano2;
 		
-		msg = "Jogador 1 causou " + totalDano1 + " de dano. Jogador 2 causou " + totalDano2 + "de dano.";
+		msg = "Jogador 1 causou " + totalDano1 + " de dano. Jogador 2 causou " + totalDano2 + " de dano.";
 		
 		return msg;
 	}
